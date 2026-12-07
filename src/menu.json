@@ -1,0 +1,20 @@
+{
+  "tienda": {
+    "nombre": "Snack Interactivo",
+    "whatsapp": "51987654321",
+    "moneda": "S/"
+  },
+  "sandwich": {
+    "nombre": "Sándwich de Lechón",
+    "precioBase": 14,
+    "descripcion": "Pan de yema con ajonjolí, lechón horneado y sarza criolla."
+  },
+  "ingredientes": [
+    { "id": "sarza",    "nombre": "Sarza criolla",  "detalle": "Cebolla y tomate", "tipo": "base",  "precio": 0, "original": true },
+    { "id": "papas",    "nombre": "Papas al hilo",  "detalle": "Crocantes",        "tipo": "extra", "precio": 0, "precioPendiente": true, "original": false },
+    { "id": "mayonesa", "nombre": "Mayonesa",       "tipo": "crema", "precio": 0, "original": true },
+    { "id": "mostaza",  "nombre": "Mostaza",        "tipo": "crema", "precio": 0, "original": true },
+    { "id": "ketchup",  "nombre": "Ketchup",        "tipo": "crema", "precio": 0, "original": false },
+    { "id": "aji",      "nombre": "Ají",            "detalle": "Picante",      "tipo": "crema", "precio": 0, "original": false }
+  ]
+}
