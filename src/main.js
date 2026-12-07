@@ -115,21 +115,12 @@ function esOriginal() {
 function precioUnitario() {
   return sandwich.precioBase + ingredientes.filter((i) => estado.activos.has(i.id)).reduce((s, i) => s + (i.precio || 0), 0);
 }
-function mensajeWhatsApp(total) {
-  const elegidos = ingredientes.filter((i) => estado.activos.has(i.id));
-  const quitados = ingredientes.filter((i) => i.original && !estado.activos.has(i.id));
-  const cremas = elegidos.filter((i) => i.tipo === 'crema').map((i) => i.nombre.toLowerCase());
-  const extras = elegidos.filter((i) => i.tipo !== 'crema').map((i) => i.nombre.toLowerCase());
-  const l = [
-    `¡Hola ${tienda.nombre}! Quiero pedir:`,
-    ``,
-    `🥪 ${estado.cantidad} x ${sandwich.nombre}${esOriginal() ? ' (receta original)' : ''}`,
-    `• Con: lechón${extras.length ? ', ' + extras.join(', ') : ''}`,
-    `• Cremas: ${cremas.length ? cremas.join(', ') : 'sin cremas'}`,
-  ];
-  if (quitados.length) l.push(`• Sin: ${quitados.map((i) => i.nombre.toLowerCase()).join(', ')}`);
-  l.push(``, `Total: ${fmt(total)}`);
-  return l.join('\n');
+function mensajeWhatsApp() {
+  // Plantilla: "Hola estimada, quisiera pedir [n] sandwich(s) con [m] para la dirección"
+  const n = estado.cantidad;
+  const nombres = ['lechón', ...ingredientes.filter((i) => estado.activos.has(i.id)).map((i) => i.nombre.toLowerCase())];
+  const m = nombres.length > 1 ? `${nombres.slice(0, -1).join(', ')} y ${nombres.at(-1)}` : nombres[0];
+  return `Hola estimada, quisiera pedir ${n} ${n === 1 ? 'sándwich' : 'sándwiches'} con ${m} para la dirección: `;
 }
 
 function render() {
@@ -147,7 +138,7 @@ function render() {
   const total = precioUnitario() * estado.cantidad;
   $('cantidad').textContent = estado.cantidad;
   $('total').textContent = fmt(total);
-  $('wa').href = `https://wa.me/${tienda.whatsapp}?text=${encodeURIComponent(mensajeWhatsApp(total))}`;
+  $('wa').href = `https://wa.me/${tienda.whatsapp}?text=${encodeURIComponent(mensajeWhatsApp())}`;
   $('hint').textContent = esOriginal() ? '✨ Receta original de la casa' : '🔥 Tu versión personalizada';
 }
 
