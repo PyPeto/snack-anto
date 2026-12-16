@@ -28,8 +28,10 @@ button { font: inherit; color: inherit; }
 .top { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px 0; }
 .logo { font-size: 19px; font-weight: 800; color: var(--brand); }
 .tag { margin: 0; color: var(--muted); font-weight: 600; font-size: 13px; }
+.ir-carta { margin-left: auto; align-self: center; white-space: nowrap; text-decoration: none; font-weight: 800; font-size: 13px; color: var(--brand); background: #fff; border: 2px solid var(--line); padding: 5px 11px; border-radius: 999px; }
 
-.layout { display: flex; flex-direction: column; padding-bottom: calc(var(--barra-h) + env(safe-area-inset-bottom) + 12px); }
+.layout { display: flex; flex-direction: column; }
+html { scroll-behavior: smooth; }
 
 /* ---- Escenario ---- */
 .stage {
@@ -128,9 +130,46 @@ button { font: inherit; color: inherit; }
 }
 .wa svg { width: 26px; height: 26px; }
 
+.wa.off { background: #cfc3b6; box-shadow: none; pointer-events: none; }
+
+/* ---- La carta ---- */
+.carta { padding: 28px 16px calc(var(--barra-h) + env(safe-area-inset-bottom) + 24px); scroll-margin-top: 8px; }
+.carta h2 { margin: 0; font-size: 26px; }
+.carta-cabeza .desc { margin-bottom: 12px; }
+.chips {
+  position: sticky; top: 0; z-index: 4; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  margin: 0 -16px; padding: 8px 16px; background: var(--bg);
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 14px; background: #fff; border: 2px solid var(--line); padding: 7px 13px; border-radius: 999px; }
+.cat { scroll-margin-top: 60px; margin-top: 18px; }
+.cat h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; margin: 0 0 8px; }
+.productos { list-style: none; margin: 0; padding: 0; background: var(--card); border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
+.producto { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; padding: 10px 12px; }
+.producto + .producto { border-top: 1px dashed var(--line); }
+.p-nombre { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.p-nombre b { font-size: 15px; }
+.p-nombre small { color: var(--muted); font-size: 12px; }
+.armar { color: var(--brand); font-weight: 800; font-size: 12px; text-decoration: none; }
+.ops { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.op { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: end; gap: 0 8px; }
+.con-tamanos .op { grid-template-columns: 52px 50px auto; }
+.op-nombre { font-size: 12px; font-weight: 700; color: var(--muted); }
+.op-precio { font-weight: 800; font-size: 14px; text-align: right; }
+.op-paso { display: flex; align-items: center; gap: 4px; justify-self: end; }
+.op-paso button { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font-size: 18px; font-weight: 800; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.op-mas { border-color: var(--brand) !important; color: var(--brand); }
+.op-menos, .op-n { display: none !important; }
+.op-n { min-width: 18px; text-align: center; font-weight: 800; }
+.op.lleva .op-menos { display: grid !important; }
+.op.lleva .op-n { display: inline !important; }
+.op.lleva .op-mas { background: var(--brand); color: #fff; }
+.op.lleva .op-precio { color: var(--brand); }
+
+@media (max-width: 599px) { .tag { display: none; } }
+
 /* =============== Celular chico =============== */
 @media (max-width: 380px) {
-  .tag { display: none; }
   .stack { transform: scale(.7); }
   .card { padding: 10px; gap: 8px; }
 }
@@ -154,4 +193,9 @@ button { font: inherit; color: inherit; }
   .barra { position: static; box-shadow: none; padding: 18px 0 0; margin-top: 14px; border-top: 2px dashed var(--line); border-radius: 0; }
   .total strong { font-size: 28px; }
   .wa { font-size: 19px; }
+  .ir-carta { font-size: 15px; padding: 8px 16px; }
+  .carta { max-width: 1140px; margin: 0 auto; padding: 20px 32px 60px; }
+  .carta h2 { font-size: 34px; }
+  .chips { margin: 0; padding: 10px 0; }
+  .carta-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0 28px; align-items: start; }
 }
