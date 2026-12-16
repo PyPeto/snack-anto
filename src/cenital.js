@@ -51,6 +51,20 @@ function lechon() {
   return svg(p);
 }
 
+function pollo() {
+  const r = rng(23);
+  let p = '';
+  for (let i = 0; i < 120; i++) {
+    const [x, y] = punto(r, 96);
+    const l = 14 + r() * 22, a = r() * Math.PI * 2;
+    const tono = ['#f3d9a8', '#e8c07f', '#f7e6c4', '#d9a95f'][i % 4];
+    const d = `M${x} ${y} q${Math.cos(a + 0.6) * l / 2} ${Math.sin(a + 0.6) * l / 2} ${Math.cos(a) * l} ${Math.sin(a) * l}`;
+    p += `<path d="${d}" stroke="rgba(110,60,15,.28)" stroke-width="7" fill="none" stroke-linecap="round" transform="translate(1 2)"/>
+          <path d="${d}" stroke="${tono}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`;
+  }
+  return svg(`<g clip-path="url(#dentro)">${p}</g>`);
+}
+
 function sarza() {
   const r = rng(31);
   let p = '';
@@ -121,6 +135,7 @@ export const cenital = {
   plato: plato(),
   'pan-abajo': panAbajo(),
   lechon: lechon(),
+  pollo: pollo(),
   sarza: sarza(),
   papas: papas(),
   mayonesa: crema('#fbf3dc', '#ffffff', 0, 0),
