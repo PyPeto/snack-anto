@@ -13,58 +13,108 @@
 <body>
   <header class="top">
     <div class="logo">🐷 <span id="tienda-nombre"></span></div>
-    <p class="tag">Arma el tuyo, a tu manera</p>
-    <a class="ir-carta" href="#carta">📋 Ver la carta</a>
+    <p class="tag">Arma tu pedido, a tu manera</p>
   </header>
 
+  <nav class="cats" id="cats" aria-label="Categorías"></nav>
+
   <main class="layout">
-    <section class="stage" id="stage" aria-label="Tu sándwich">
-      <div class="vista vista-arriba" id="vista-arriba"></div>
-      <div class="vista vista-lado" id="vista-lado"><div class="stack" id="stack"></div><div class="shadow"></div></div>
-      <div class="stage-foot">
-        <p class="hint" id="hint"></p>
-        <button class="cerrar" id="cerrar">🥪 Cerrar sándwich</button>
+    <section class="stage" id="stage" aria-label="Tu elección">
+      <!-- Sándwiches -->
+      <div class="escena" id="escena-sandwich">
+        <div class="vista vista-arriba" id="vista-arriba"></div>
+        <div class="vista vista-lado" id="vista-lado"><div class="stack" id="stack"></div><div class="shadow"></div></div>
+        <div class="stage-foot">
+          <p class="hint" id="hint"></p>
+          <button class="cerrar" id="cerrar">🥪 Cerrar sándwich</button>
+        </div>
+      </div>
+      <!-- Empanadas y bebidas calientes -->
+      <div class="escena" id="escena-bandeja" hidden>
+        <div class="bandeja" id="bandeja"><div class="capa" id="bandeja-plato"></div><div class="bandeja-items" id="bandeja-items"></div></div>
+        <p class="hint" id="bandeja-hint"></p>
+      </div>
+      <!-- Jugos -->
+      <div class="escena" id="escena-jugo" hidden>
+        <div class="vaso-zona">
+          <span class="fruta-flota" id="fruta-flota"></span>
+          <div class="vaso" id="vaso"><span class="sorbete"></span><div class="liquido" id="liquido"><span class="espuma"></span></div></div>
+        </div>
+        <p class="hint" id="jugo-hint"></p>
       </div>
     </section>
 
     <section class="panel">
       <div class="titulo">
-        <h1 id="sandwich-nombre"></h1>
-        <p class="desc" id="sandwich-desc"></p>
+        <h1 id="vista-titulo"></h1>
+        <p class="desc" id="vista-desc"></p>
       </div>
 
-      <div class="tabs" role="tablist">
-        <button role="tab" class="tab activo" data-tab="base">Ingredientes</button>
-        <button role="tab" class="tab" data-tab="crema">Cremas</button>
+      <div id="panel-sandwich">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab activo" data-tab="base">Ingredientes</button>
+          <button role="tab" class="tab" data-tab="crema">Cremas</button>
+        </div>
+        <div class="grid" id="grid-base"></div>
+        <div class="grid" id="grid-crema" hidden></div>
+        <button class="link" id="reset">↺ Volver a la receta original</button>
+        <div class="agregar">
+          <div class="qty">
+            <button id="sw-menos" aria-label="Menos">−</button>
+            <span id="sw-cantidad">1</span>
+            <button id="sw-mas" aria-label="Más">+</button>
+          </div>
+          <button class="btn-agregar" id="sw-agregar"></button>
+        </div>
       </div>
-      <div class="grid" id="grid-base"></div>
-      <div class="grid" id="grid-crema" hidden></div>
 
-      <button class="link" id="reset">↺ Volver a la receta original</button>
+      <div id="panel-lista" hidden>
+        <div class="grid grid-lista" id="grid-lista"></div>
+      </div>
+
+      <div id="panel-jugo" hidden>
+        <p class="paso">1. ¿Cómo lo quieres?</p>
+        <div class="tabs" id="jugo-tipos"></div>
+        <p class="paso">2. Escoge tu fruta</p>
+        <div class="grid grid-frutas" id="jugo-frutas"></div>
+        <p class="paso">3. Tamaño</p>
+        <div class="grid" id="jugo-tamanos"></div>
+        <div class="agregar">
+          <div class="qty">
+            <button id="jugo-menos" aria-label="Menos">−</button>
+            <span id="jugo-cantidad">1</span>
+            <button id="jugo-mas" aria-label="Más">+</button>
+          </div>
+          <button class="btn-agregar" id="jugo-agregar"></button>
+        </div>
+      </div>
 
       <div class="barra">
-        <div class="qty" title="Sándwiches de lechón armados arriba">
-          <button id="menos" aria-label="Menos">−</button>
-          <span id="cantidad">1</span>
-          <button id="mas" aria-label="Más">+</button>
-        </div>
-        <div class="total"><small id="total-detalle">Total</small><strong id="total"></strong></div>
+        <button class="ver-pedido" id="ver-pedido">🧺 <span id="pedido-n">Mi pedido</span></button>
+        <div class="total"><small>Total</small><strong id="total"></strong></div>
         <a class="wa" id="wa" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
-          <span>Pedir por WhatsApp</span>
+          <span id="wa-texto">Pedir por WhatsApp</span>
         </a>
       </div>
     </section>
   </main>
 
-  <section class="carta" id="carta" aria-labelledby="carta-titulo">
-    <div class="carta-cabeza">
-      <h2 id="carta-titulo">La carta</h2>
-      <p class="desc">Acompaña tu sándwich: toca <b>+</b> y se suma a tu pedido de WhatsApp.</p>
+  <dialog class="hoja" id="hoja" aria-labelledby="hoja-titulo">
+    <div class="hoja-cabeza">
+      <h2 id="hoja-titulo">🧺 Tu pedido</h2>
+      <button class="cerrar-hoja" id="cerrar-hoja" aria-label="Cerrar">✕</button>
     </div>
-    <nav class="chips" id="chips" aria-label="Categorías"></nav>
-    <div class="carta-cats" id="carta-cats"></div>
-  </section>
+    <ul class="lineas" id="lineas"></ul>
+    <p class="vacio" id="vacio">Todavía no agregas nada. Arma tu sándwich o elige algo de la carta.</p>
+    <div class="hoja-pie">
+      <div class="total"><small>Total</small><strong id="hoja-total"></strong></div>
+      <a class="wa" id="hoja-wa" target="_blank" rel="noopener"><span>Pedir por WhatsApp</span></a>
+    </div>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

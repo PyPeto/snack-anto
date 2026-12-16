@@ -36,6 +36,18 @@ function lechon() {
   return svg(44, p, 6);
 }
 
+// ---- Pollo deshilachado ----
+function pollo() {
+  const r = rng(41);
+  let p = '';
+  for (let i = 0; i < 70; i++) {
+    const x = 18 + r() * 284, y = 8 + r() * 26, l = 14 + r() * 22, a = (r() - 0.5) * 0.9;
+    const tono = ['#f3d9a8', '#e8c07f', '#f7e6c4', '#d9a95f'][i % 4];
+    p += `<path d="M${x} ${y} q${l / 2} ${(r() - 0.5) * 8} ${Math.cos(a) * l} ${Math.sin(a) * l}" stroke="${tono}" stroke-width="${4 + r() * 3}" fill="none" stroke-linecap="round"/>`;
+  }
+  return svg(40, p, 6);
+}
+
 // ---- Sarza criolla: cebolla morada, tomate y culantro ----
 function sarza() {
   const r = rng(21);
@@ -101,6 +113,7 @@ function panArriba() {
 export const capas = {
   'pan-abajo': { alto: 40, svg: panAbajo(), color: '#e2a24a' },
   lechon: { alto: 32, svg: lechon(), color: '#b5652e' },
+  pollo: { alto: 30, svg: pollo(), color: '#e8c07f' },
   sarza: { alto: 18, svg: sarza(), color: '#8e2a6b' },
   papas: { alto: 16, svg: papas(), color: '#f7c948' },
   mayonesa: { alto: 8, svg: crema('#fbf3dc', '#ffffff', 11), color: '#fbf3dc' },

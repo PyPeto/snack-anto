@@ -4,11 +4,34 @@
     "whatsapp": "51940190824",
     "moneda": "S/"
   },
-  "sandwich": {
-    "nombre": "Sándwich de Lechón",
-    "precioBase": 14,
-    "descripcion": "Pan de yema con ajonjolí, lechón horneado y sarza criolla."
-  },
+  "sandwiches": [
+    {
+      "id": "lechon",
+      "nombre": "Sándwich de Lechón",
+      "relleno": "lechón",
+      "emoji": "🐷",
+      "precio": 14,
+      "descripcion": "Pan de yema con ajonjolí, lechón horneado y sarza criolla.",
+      "original": [
+        "sarza",
+        "mayonesa",
+        "mostaza"
+      ]
+    },
+    {
+      "id": "pollo",
+      "nombre": "Sándwich de Pollo",
+      "relleno": "pollo",
+      "emoji": "🐔",
+      "precio": 12,
+      "descripcion": "Pan de yema con ajonjolí y pollo deshilachado. Ponle lo que más te guste.",
+      "original": [
+        "sarza",
+        "mayonesa",
+        "mostaza"
+      ]
+    }
+  ],
   "ingredientes": [
     {
       "id": "sarza",
@@ -16,7 +39,7 @@
       "detalle": "Cebolla y tomate",
       "tipo": "base",
       "precio": 0,
-      "original": true
+      "emoji": "🧅"
     },
     {
       "id": "papas",
@@ -25,28 +48,28 @@
       "tipo": "extra",
       "precio": 0,
       "precioPendiente": true,
-      "original": false
+      "emoji": "🍟"
     },
     {
       "id": "mayonesa",
       "nombre": "Mayonesa",
       "tipo": "crema",
       "precio": 0,
-      "original": true
+      "emoji": "🥚"
     },
     {
       "id": "mostaza",
       "nombre": "Mostaza",
       "tipo": "crema",
       "precio": 0,
-      "original": true
+      "emoji": "🌭"
     },
     {
       "id": "ketchup",
       "nombre": "Ketchup",
       "tipo": "crema",
       "precio": 0,
-      "original": false
+      "emoji": "🍅"
     },
     {
       "id": "aji",
@@ -54,577 +77,333 @@
       "detalle": "Picante",
       "tipo": "crema",
       "precio": 0,
-      "original": false
+      "emoji": "🌶️"
     }
   ],
-  "carta": [
-    {
-      "id": "sandwiches",
-      "nombre": "Sándwiches",
-      "emoji": "🥪",
-      "items": [
-        {
-          "id": "lechon",
-          "nombre": "Lechón",
-          "color": "#b5652e",
-          "detalle": "Arma el tuyo arriba",
-          "armar": true,
-          "opciones": [
-            {
-              "id": "u",
-              "nombre": "",
-              "precio": 14
-            }
-          ],
-          "pedido": [
-            "sándwich de lechón",
-            "sándwiches de lechón"
-          ]
-        },
-        {
-          "id": "pollo",
-          "nombre": "Pollo",
-          "color": "#e9c46a",
-          "opciones": [
-            {
-              "id": "u",
-              "nombre": "",
-              "precio": 12
-            }
-          ],
-          "pedido": [
-            "sándwich de pollo",
-            "sándwiches de pollo"
-          ]
+  "empanadas": {
+    "nombre": "Empanadas",
+    "emoji": "🥟",
+    "descripcion": "Elige tus sabores y cuántas de cada una.",
+    "items": [
+      {
+        "id": "queso",
+        "nombre": "Queso",
+        "emoji": "🧀",
+        "precio": 3.5,
+        "pedido": [
+          "empanada de queso",
+          "empanadas de queso"
+        ]
+      },
+      {
+        "id": "pollo",
+        "nombre": "Pollo",
+        "emoji": "🍗",
+        "precio": 5,
+        "pedido": [
+          "empanada de pollo",
+          "empanadas de pollo"
+        ]
+      },
+      {
+        "id": "carne",
+        "nombre": "Carne",
+        "emoji": "🥩",
+        "precio": 5,
+        "pedido": [
+          "empanada de carne",
+          "empanadas de carne"
+        ]
+      },
+      {
+        "id": "triple",
+        "nombre": "Triple",
+        "emoji": "🥟",
+        "precio": 5,
+        "pedido": [
+          "empanada triple",
+          "empanadas triples"
+        ]
+      },
+      {
+        "id": "pizza",
+        "nombre": "Pizza",
+        "emoji": "🍕",
+        "precio": 5,
+        "pedido": [
+          "empanada de pizza",
+          "empanadas de pizza"
+        ]
+      }
+    ]
+  },
+  "jugos": {
+    "nombre": "Jugos",
+    "emoji": "🥤",
+    "descripcion": "Escoge con o sin leche, tu fruta y el tamaño.",
+    "tipos": [
+      {
+        "id": "con-leche",
+        "nombre": "Con leche",
+        "emoji": "🥛"
+      },
+      {
+        "id": "sin-leche",
+        "nombre": "Sin leche",
+        "emoji": "💧"
+      }
+    ],
+    "tamanos": [
+      {
+        "id": "l",
+        "nombre": "Litro"
+      },
+      {
+        "id": "m",
+        "nombre": "½ litro"
+      }
+    ],
+    "frutas": [
+      {
+        "id": "especial",
+        "nombre": "Especial",
+        "emoji": "⭐",
+        "color": "#b5179e",
+        "pedido": [
+          "jugo especial",
+          "jugos especiales"
+        ],
+        "precios": {
+          "con-leche": {
+            "l": 20,
+            "m": 13
+          }
         }
-      ]
-    },
-    {
-      "id": "jugos-leche",
-      "nombre": "Jugos con leche",
-      "emoji": "🥤",
-      "singular": "jugo con leche",
-      "items": [
-        {
-          "id": "especial",
-          "nombre": "Especial",
-          "color": "#b5179e",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 20
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 13
-            }
-          ],
-          "pedido": [
-            "jugo especial con leche",
-            "jugos especiales con leche"
-          ]
-        },
-        {
-          "id": "ponche",
-          "nombre": "Ponche",
-          "color": "#e9c46a",
-          "opciones": [
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 15
-            }
-          ],
-          "pedido": [
-            "ponche",
-            "ponches"
-          ]
-        },
-        {
-          "id": "fresa",
-          "nombre": "Fresa",
-          "color": "#e63946",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 18
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 11
-            }
-          ],
-          "pedido": [
-            "jugo de fresa con leche",
-            "jugos de fresa con leche"
-          ]
-        },
-        {
-          "id": "platano",
-          "nombre": "Plátano",
-          "color": "#f4d35e",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 18
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 11
-            }
-          ],
-          "pedido": [
-            "jugo de plátano con leche",
-            "jugos de plátano con leche"
-          ]
-        },
-        {
-          "id": "mango",
-          "nombre": "Mango",
-          "color": "#f4a62a",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 18
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 11
-            }
-          ],
-          "pedido": [
-            "jugo de mango con leche",
-            "jugos de mango con leche"
-          ]
-        },
-        {
-          "id": "guayaba",
-          "nombre": "Guayaba",
-          "color": "#f28482",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 18
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 11
-            }
-          ],
-          "pedido": [
-            "jugo de guayaba con leche",
-            "jugos de guayaba con leche"
-          ]
-        },
-        {
-          "id": "lucuma",
-          "nombre": "Lúcuma",
-          "color": "#b07745",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 18
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 11
-            }
-          ],
-          "pedido": [
-            "jugo de lúcuma con leche",
-            "jugos de lúcuma con leche"
-          ]
-        },
-        {
-          "id": "papaya",
-          "nombre": "Papaya",
-          "color": "#f77f00",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 18
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 11
-            }
-          ],
-          "pedido": [
-            "jugo de papaya con leche",
-            "jugos de papaya con leche"
-          ]
-        },
-        {
-          "id": "surtido",
-          "nombre": "Surtido",
-          "color": "#8ac926",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 18
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 11
-            }
-          ],
-          "pedido": [
-            "jugo surtido con leche",
-            "jugos surtidos con leche"
-          ]
+      },
+      {
+        "id": "fresa",
+        "nombre": "Fresa",
+        "emoji": "🍓",
+        "color": "#e63946",
+        "pedido": [
+          "jugo de fresa",
+          "jugos de fresa"
+        ],
+        "precios": {
+          "con-leche": {
+            "l": 18,
+            "m": 11
+          },
+          "sin-leche": {
+            "l": 15,
+            "m": 10
+          }
         }
-      ]
-    },
-    {
-      "id": "jugos-sin-leche",
-      "nombre": "Jugos sin leche",
-      "emoji": "🍹",
-      "singular": "jugo",
-      "items": [
-        {
-          "id": "naranja",
-          "nombre": "Naranja",
-          "color": "#fb8500",
-          "opciones": [
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 5
-            }
-          ],
-          "pedido": [
-            "jugo de naranja",
-            "jugos de naranja"
-          ]
-        },
-        {
-          "id": "fresa",
-          "nombre": "Fresa",
-          "color": "#e63946",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 15
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 10
-            }
-          ],
-          "pedido": [
-            "jugo de fresa",
-            "jugos de fresa"
-          ]
-        },
-        {
-          "id": "platano",
-          "nombre": "Plátano",
-          "color": "#f4d35e",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 15
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 9
-            }
-          ],
-          "pedido": [
-            "jugo de plátano",
-            "jugos de plátano"
-          ]
-        },
-        {
-          "id": "mango",
-          "nombre": "Mango",
-          "color": "#f4a62a",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 15
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 10
-            }
-          ],
-          "pedido": [
-            "jugo de mango",
-            "jugos de mango"
-          ]
-        },
-        {
-          "id": "guayaba",
-          "nombre": "Guayaba",
-          "color": "#f28482",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 15
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 10
-            }
-          ],
-          "pedido": [
-            "jugo de guayaba",
-            "jugos de guayaba"
-          ]
-        },
-        {
-          "id": "lucuma",
-          "nombre": "Lúcuma",
-          "color": "#b07745",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 15
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 10
-            }
-          ],
-          "pedido": [
-            "jugo de lúcuma",
-            "jugos de lúcuma"
-          ]
-        },
-        {
-          "id": "papaya",
-          "nombre": "Papaya",
-          "color": "#f77f00",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 16
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 10
-            }
-          ],
-          "pedido": [
-            "jugo de papaya",
-            "jugos de papaya"
-          ]
-        },
-        {
-          "id": "pina",
-          "nombre": "Piña",
-          "color": "#f9dc5c",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 16
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 10
-            }
-          ],
-          "pedido": [
-            "jugo de piña",
-            "jugos de piña"
-          ]
-        },
-        {
-          "id": "surtido",
-          "nombre": "Surtido",
-          "color": "#8ac926",
-          "opciones": [
-            {
-              "id": "l",
-              "nombre": "Litro",
-              "precio": 15
-            },
-            {
-              "id": "m",
-              "nombre": "½ litro",
-              "precio": 9
-            }
-          ],
-          "pedido": [
-            "jugo surtido",
-            "jugos surtidos"
-          ]
+      },
+      {
+        "id": "platano",
+        "nombre": "Plátano",
+        "emoji": "🍌",
+        "color": "#f4d35e",
+        "pedido": [
+          "jugo de plátano",
+          "jugos de plátano"
+        ],
+        "precios": {
+          "con-leche": {
+            "l": 18,
+            "m": 11
+          },
+          "sin-leche": {
+            "l": 15,
+            "m": 9
+          }
         }
-      ]
-    },
-    {
-      "id": "calientes",
-      "nombre": "Bebidas calientes",
-      "emoji": "☕",
-      "items": [
-        {
-          "id": "cafe-leche",
-          "nombre": "Café con leche",
-          "color": "#c69c6d",
-          "opciones": [
-            {
-              "id": "u",
-              "nombre": "",
-              "precio": 6
-            }
-          ],
-          "pedido": [
-            "café con leche",
-            "cafés con leche"
-          ]
-        },
-        {
-          "id": "cafe",
-          "nombre": "Café",
-          "color": "#6f4518",
-          "opciones": [
-            {
-              "id": "u",
-              "nombre": "",
-              "precio": 4
-            }
-          ],
-          "pedido": [
-            "café",
-            "cafés"
-          ]
-        },
-        {
-          "id": "infusiones",
-          "nombre": "Infusiones",
-          "color": "#90a955",
-          "opciones": [
-            {
-              "id": "u",
-              "nombre": "",
-              "precio": 3.5
-            }
-          ],
-          "pedido": [
-            "infusión",
-            "infusiones"
-          ]
+      },
+      {
+        "id": "mango",
+        "nombre": "Mango",
+        "emoji": "🥭",
+        "color": "#f4a62a",
+        "pedido": [
+          "jugo de mango",
+          "jugos de mango"
+        ],
+        "precios": {
+          "con-leche": {
+            "l": 18,
+            "m": 11
+          },
+          "sin-leche": {
+            "l": 15,
+            "m": 10
+          }
         }
-      ]
-    },
-    {
-      "id": "empanadas",
-      "nombre": "Empanadas",
-      "emoji": "🥟",
-      "singular": "empanada",
-      "items": [
-        {
-          "id": "queso",
-          "nombre": "Queso",
-          "color": "#f6d365",
-          "opciones": [
-            {
-              "id": "u",
-              "nombre": "",
-              "precio": 3.5
-            }
-          ],
-          "pedido": [
-            "empanada de queso",
-            "empanadas de queso"
-          ]
-        },
-        {
-          "id": "pollo",
-          "nombre": "Pollo",
-          "color": "#e9c46a",
-          "opciones": [
-            {
-              "id": "u",
-              "nombre": "",
-              "precio": 5
-            }
-          ],
-          "pedido": [
-            "empanada de pollo",
-            "empanadas de pollo"
-          ]
-        },
-        {
-          "id": "carne",
-          "nombre": "Carne",
-          "color": "#9c4f22",
-          "opciones": [
-            {
-              "id": "u",
-              "nombre": "",
-              "precio": 5
-            }
-          ],
-          "pedido": [
-            "empanada de carne",
-            "empanadas de carne"
-          ]
-        },
-        {
-          "id": "triple",
-          "nombre": "Triple",
-          "color": "#d4a373",
-          "opciones": [
-            {
-              "id": "u",
-              "nombre": "",
-              "precio": 5
-            }
-          ],
-          "pedido": [
-            "empanada triple",
-            "empanadas triples"
-          ]
-        },
-        {
-          "id": "pizza",
-          "nombre": "Pizza",
-          "color": "#d8342b",
-          "opciones": [
-            {
-              "id": "u",
-              "nombre": "",
-              "precio": 5
-            }
-          ],
-          "pedido": [
-            "empanada de pizza",
-            "empanadas de pizza"
-          ]
+      },
+      {
+        "id": "papaya",
+        "nombre": "Papaya",
+        "emoji": "🍈",
+        "color": "#f77f00",
+        "pedido": [
+          "jugo de papaya",
+          "jugos de papaya"
+        ],
+        "precios": {
+          "con-leche": {
+            "l": 18,
+            "m": 11
+          },
+          "sin-leche": {
+            "l": 16,
+            "m": 10
+          }
         }
-      ]
-    }
-  ]
+      },
+      {
+        "id": "pina",
+        "nombre": "Piña",
+        "emoji": "🍍",
+        "color": "#f9dc5c",
+        "pedido": [
+          "jugo de piña",
+          "jugos de piña"
+        ],
+        "precios": {
+          "sin-leche": {
+            "l": 16,
+            "m": 10
+          }
+        }
+      },
+      {
+        "id": "guayaba",
+        "nombre": "Guayaba",
+        "emoji": "🍐",
+        "color": "#f28482",
+        "pedido": [
+          "jugo de guayaba",
+          "jugos de guayaba"
+        ],
+        "precios": {
+          "con-leche": {
+            "l": 18,
+            "m": 11
+          },
+          "sin-leche": {
+            "l": 15,
+            "m": 10
+          }
+        }
+      },
+      {
+        "id": "lucuma",
+        "nombre": "Lúcuma",
+        "emoji": "🌰",
+        "color": "#b07745",
+        "pedido": [
+          "jugo de lúcuma",
+          "jugos de lúcuma"
+        ],
+        "precios": {
+          "con-leche": {
+            "l": 18,
+            "m": 11
+          },
+          "sin-leche": {
+            "l": 15,
+            "m": 10
+          }
+        }
+      },
+      {
+        "id": "naranja",
+        "nombre": "Naranja",
+        "emoji": "🍊",
+        "color": "#fb8500",
+        "pedido": [
+          "jugo de naranja",
+          "jugos de naranja"
+        ],
+        "precios": {
+          "sin-leche": {
+            "m": 5
+          }
+        }
+      },
+      {
+        "id": "surtido",
+        "nombre": "Surtido",
+        "emoji": "🍹",
+        "color": "#8ac926",
+        "pedido": [
+          "jugo surtido",
+          "jugos surtidos"
+        ],
+        "precios": {
+          "con-leche": {
+            "l": 18,
+            "m": 11
+          },
+          "sin-leche": {
+            "l": 15,
+            "m": 9
+          }
+        }
+      },
+      {
+        "id": "ponche",
+        "nombre": "Ponche",
+        "emoji": "🍮",
+        "color": "#e9c46a",
+        "pedido": [
+          "ponche",
+          "ponches"
+        ],
+        "precios": {
+          "con-leche": {
+            "m": 15
+          }
+        },
+        "sinSufijo": true
+      }
+    ]
+  },
+  "calientes": {
+    "nombre": "Bebidas calientes",
+    "emoji": "☕",
+    "descripcion": "Para acompañar el desayuno.",
+    "items": [
+      {
+        "id": "cafe-leche",
+        "nombre": "Café con leche",
+        "emoji": "🥛",
+        "precio": 6,
+        "pedido": [
+          "café con leche",
+          "cafés con leche"
+        ]
+      },
+      {
+        "id": "cafe",
+        "nombre": "Café",
+        "emoji": "☕",
+        "precio": 4,
+        "pedido": [
+          "café",
+          "cafés"
+        ]
+      },
+      {
+        "id": "infusiones",
+        "nombre": "Infusiones",
+        "emoji": "🍵",
+        "precio": 3.5,
+        "pedido": [
+          "infusión",
+          "infusiones"
+        ]
+      }
+    ]
+  }
 }
